@@ -1,0 +1,15 @@
+# Preserve source data, firmware, CAD exports and manifest hashes across Windows and macOS.
+* -text
+*.md text eol=lf
+*.epro2 binary
+*.rar binary
+*.img binary
+*.fw binary
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.pdf binary
+*.mp4 binary
+*.stl binary
+*.STEP binary
+*.step binary

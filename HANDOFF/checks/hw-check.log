@@ -1,0 +1,51 @@
+original/EDA/ProPrj_光波导AR眼镜_Btai1_2026-12-21.epro2: OK
+original/Firmware/v1.1固件Btai1_glasses_JL7016G8_isd.fw: OK
+original/Firmware/v1.1固件Btai1_glasses_v821l2-wxx__nor.img: OK
+original/STEP/右镜腿V1.5.STEP: OK
+original/STEP/右镜腿盖V1.6.STEP: OK
+original/STEP/左镜腿V1.5.STEP: OK
+original/STEP/左镜腿镜盖v1.0.STEP: OK
+original/STEP/滑动按键V1.4.STEP: OK
+original/STEP/电池仓盖V1.1.STEP: OK
+original/STEP/镜尾电池仓V1.1.STEP: OK
+original/STEP/镜架前框.STEP: OK
+original/STEP/镜架前框盖.STEP: OK
+original/STM32-reference/驱动代码JBD013_STM32H750IBK6_V1.0.rar: OK
+GA15-A1-SnowHUD.epro2: OK
+GA15-fit.html: OK
+GA15-fit.pdf: OK
+分板装配.csv: OK
+装配位号核对.csv: OK
+软板铜连接.csv: OK
+geometry-check.txt: OK
+README.md: OK
+source/print.py: OK
+source/project.py: OK
+source/verify.py: OK
+Files matching release: 53 / 53
+DOCS 746 PCBs 17 DNP H4 ['U77', 'U1', 'U2', 'C109']
+F1 min space (mil) 4.0156 4.0156 shorts [] []
+groups 16 16 same True
+split []
+polygons 1 length 6238.598621862258 dangling 0.0
+size 19.716 69.942
+distance 60.776
+R2 min space (mil) 3.9843 3.9843 shorts [] []
+groups 16 16 same True
+split []
+polygons 1 length 5946.858375145135 dangling 0.0
+size 14.05 47.615
+distance 31.626
+H5 min space (mil) 4.0157 4.0157 shorts [] []
+groups 10 10 same True
+split []
+polygons 1 length 5492.656249038966 dangling -7.275957614183426e-12
+size 37.564 26.456
+distance 33.213
+H6 min space (mil) 4.929 4.929 shorts [] []
+groups 4 4 same True
+split []
+polygons 1 length 8246.327926327298 dangling -7.275957614183426e-12
+size 72.906 26.262
+distance 65.449
+Mapped components 333 Review only, not an order BOM.

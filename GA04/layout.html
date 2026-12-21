@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GA04 / 雪镜 HUD 空间研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafb;font:14px/1.6 system-ui;color:#153146}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 3vw;background:#102b3c;color:white}header b{color:#71e9cb}header strong{font-size:20px}header span,small{font-size:12px}main{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;padding:22px 3vw 14px}section{background:white;border:1px solid #d5e2e9;border-radius:16px;overflow:hidden;padding:16px;min-width:0}h3{font-size:16px;margin:0}button{font:inherit;font-size:13px;color:inherit;border:none;padding:6px 10px;background:#eef3f7;border-radius:7px;cursor:pointer;margin:2px}button:hover,.sel{background:#05776f;color:white}#canvas{height:clamp(340px,49vh,650px);margin:12px -16px;position:relative;overflow:hidden}canvas{display:block}.pin{position:absolute;border:1.5px solid white;background:#102b3c;color:white;border-radius:50%;height:24px;width:24px;box-shadow:0 1px 6px #102b3c44;transform:translate(-50%,-50%);padding:0;font:bold 12px system-ui;margin:0}.pin.sel,.pin:hover{background:#d16c21}label{font-size:12px}input{accent-color:#05776f;vertical-align:middle}p{margin:10px 0 0;color:#446072}#note{color:#046f66}#list{margin-top:10px}svg{background:#071e22;width:100%;border-radius:10px;display:block;margin:14px auto;color:#85ff99;max-height:52vh}svg text{fill:currentColor;font-family:system-ui}svg path,svg circle{stroke:currentColor;stroke-width:2;fill:none}.stale .valid,.mode .ride,#hud:not(.mode) .map,#hud:not(.stale) .lost,.stale .map,.stale .ride{display:none}footer{padding:0 3vw 18px;color:#5c7684;font-size:12px}.sub{font-size:12px;color:#597281}hr{border:none;border-top:1px solid #dce7eb;margin:14px 0}#modes{margin-top:10px} @media(max-width:940px){main{grid-template-columns:1fr}#canvas{height:360px}section{padding:11px}header strong{font-size:16px}.pin{width:20px;height:20px}button{padding:5px 7px}svg{max-height:unset}}
+</style>
+<header><strong><b>GA / 04</b>　可拆式雪镜 HUD 内托</strong><span>结构概念　 /　右眼　 /　未作防护验证</span></header>
+<main><section><div class=row><h3>结构视图</h3><div id=views></div></div><div id=canvas></div>
+<div class=row><label><input type=checkbox id=shell checked> 已有雪镜</label><label><input type=checkbox id=head checked> 头模</label><label><input type=checkbox id=pins checked> 标注</label><small>按住拖动旋转 · 双指缩放</small></div>
+<div id=list></div><p id=note></p></section>
+<section><div class=row><h3>视场内显示内容</h3><small>单绿 · 640 × 480 模拟</small></div>
+<div id=modes><button class=sel>滑行简报</button><button>停稳查图</button><button>信号过期</button></div>
+<svg id=hud viewBox="0 0 640 480" role="img" aria-label="虚构雪场单色显示示例">
+<g class=ride>
+<text x="425" y="79" font-size="63" font-weight="600">36</text><text x="516" y="77" font-size="26">km/h</text>
+<text x="425" y="119" font-size="26">海拔　2,140 m</text>
+</g>
+<g class=map>
+<text x="32" y="49" font-size="26">北向上　 /　松岭 · 示例</text>
+<path d="M33 69H607M38 406H604" opacity=".5"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M84 104L168 170L137 217L226 301L187 367L338 379L370 323" opacity=".65"/><path d="M168 170L262 127L340 202L310 275L370 323" stroke-dasharray="7 6"/>
+<path d="M168 170L219 208L263 255L226 301L310 275L370 323" style="stroke-width:6"/>
+<path d="M102 351L84 104" stroke-dasharray="3 7" /><circle cx="84" cy="104" r="6"/><circle cx="102" cy="351" r="6"/>
+<circle cx="263" cy="255" r="22" stroke-dasharray="3 5"/><circle cx="263" cy="255" r="7" style="fill:currentColor"/>
+<path d="M310 264l11 11 -11 11 -11 -11Z"/><path d="M43 163V109L35 123M43 109L51 123"/></g>
+<g font-size="21"><text x="33" y="102">N</text><text x="151" y="258">07 道</text><text x="276" y="230">我</text><text x="327" y="273">林</text><text x="113" y="354">缆车</text></g>
+<path d="M412 101V377" opacity=".55"/>
+<g font-size="22"><text x="438" y="124">林 · 直线距离</text><text x="438" y="180" font-size="45">180 m</text><text x="438" y="217">3 秒前</text>
+<text x="438" y="301">宁 · 已过期</text><text x="438" y="338">45 秒前</text>
+<text x="32" y="448">水平精度 ±12 m　　虚构示意，不可导航</text></g></g>
+<g class=lost><text x="366" y="75" font-size="26">定位过期　— —</text></g>
+</svg>
+<div class=sub>深色表示像素不发光，实际可透视。数字、地图及队友位置均为模拟数据。</div>
+<hr><h3 id=modeTitle>视线中央留空</h3><p id=desc>只展示速度和海拔。右上角位置需要实测，不能妨碍观察。支持按键关屏。</p></section></main>
+<footer><span>软脚为适配件 · 绑带仅带无线遥控器　 /　尺寸仅作布置研究，不可据此加工或上雪测试。</span><span>头模改编自 Google MediaPipe · Apache 2.0</span></footer>
+<script>
+let btns=[...document.querySelectorAll('#modes button')]
+btns.forEach((b,i)=>b.onclick=()=>{btns.forEach(a=>a.classList.toggle('sel',a===b));document.querySelector('#hud').setAttribute('class',['','mode','stale'][i]);document.querySelector('#modeTitle').textContent=['视线中央留空','停稳后再主动调出','失效时撤掉旧数据'][i];document.querySelector('#desc').textContent=['只展示速度和海拔。右上角位置需要实测，不能妨碍观察。支持按键关屏。','北固定朝上。实线表示选中雪道，实心圆为本人，菱形为队友。只显示新鲜的位置，距离不代表路径可达。','自己的定位超过有效时限后，清除速度、地图和方向。蓝牙心跳中断则整屏熄灭，恢复后重新确认。'][i]})
+</script>

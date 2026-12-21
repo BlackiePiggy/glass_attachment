@@ -1,0 +1,26 @@
+DOCS 746 PCBs 17 DNP H4 ['U77', 'U1', 'U2', 'C109']
+F1 min space (mil) 4.0156 4.0156 shorts [] []
+groups 16 16 same True
+split []
+polygons 1 length 6238.598621862258 dangling 0.0
+size 19.716 69.942
+distance 60.776
+R2 min space (mil) 3.9843 3.9843 shorts [] []
+groups 16 16 same True
+split []
+polygons 1 length 5946.858375145135 dangling 0.0
+size 14.05 47.615
+distance 31.626
+H5 min space (mil) 4.0157 4.0157 shorts [] []
+groups 10 10 same True
+split []
+polygons 1 length 5492.656249038966 dangling -7.275957614183426e-12
+size 37.564 26.456
+distance 33.213
+H6 min space (mil) 4.929 4.929 shorts [] []
+groups 4 4 same True
+split []
+polygons 1 length 8246.327926327298 dangling -7.275957614183426e-12
+size 72.906 26.262
+distance 65.449
+Mapped components 333 Review only, not an order BOM.

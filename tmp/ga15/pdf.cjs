@@ -1,0 +1,1 @@
+const {chromium}=require("playwright");(async()=>{const b=await chromium.launch({channel:'chrome'});try{const p=await b.newPage();await p.goto('file://'+process.cwd()+'/GA15/GA15-fit.html');await p.pdf({path:'output/pdf/GA15-fit.pdf',preferCSSPageSize:true,printBackground:true})}finally{await b.close()}})()
