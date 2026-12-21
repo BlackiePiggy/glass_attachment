@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MYVU · Snow HUD | 北大湖雪场</title><style>__CSS__</style></head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 46 32" width="43" fill="currentColor"><path fill-rule="evenodd" d="M0 29 17 2l5 8-3.4 5.5-1.7-2.7L7 29zm12 0L29 2l17 27H25l4-6h6l-6-10-10 16z"/></svg><strong>MYVU</strong><i></i><b>SNOW HUD</b></div>
+ <div class="seg" id="mode"><button data-i="eye">佩戴视野</button><button data-i="frame">单绿原图</button><button data-i="dual">双眼对照</button><button data-i="map">双图联动</button></div>
+ <div class="row end"><span class="spec">640 × 480</span><button id="help" data-i="help">使用说明</button></div>
+</div></header>
+<main class="wrap">
+<section class="viewer">
+ <div class="bar local">
+  <div class="row"><button id="prev" data-i="left" title="上一页"></button><h1 id="title"></h1><button id="next" data-i="right" title="下一页"></button></div>
+  <div class="row weather"><div class="seg" id="env"><button data-i="sun">晴天</button><button data-i="snow">亮雪</button><button data-i="moon">暮色</button></div>
+   <i></i><button id="off" data-i="power" title="熄屏"></button><button id="full" data-i="expand" title="沉浸全屏"></button>
+  </div>
+ </div>
+ <div class="player">
+  <div id="stage">
+   <div id="eyes">
+    <div id="L" class="eye" hidden><div class="photo"></div><div class="rim"></div><small></small></div>
+    <div id="R" class="eye"><div class="photo"></div><div class="rim"></div><canvas width="640" height="480" id="hud"></canvas><small></small></div>
+   </div>
+   <div id="duet" hidden><canvas id="localView" width="640" height="480"></canvas><canvas id="hillView" width="640" height="480"></canvas></div>
+   <button id="exit" data-i="shrink" title="退出全屏"></button>
+   <button id="wake" data-i="power" hidden>点亮显示</button>
+  </div>
+  <div class="transport">
+    <button id="play" title="暂停滑行"></button><button id="again" title="从头播放" data-i="reset"></button>
+    <time id="clock"></time>
+    <div class="timeline"><svg viewBox="0 0 600 40" preserveAspectRatio="none" id="trace"></svg><input type="range" id="seek" aria-label="滑行进度" min="0" max="268" step=".1"></div>
+    <time>04:28</time><button id="rate" title="切换回放速度">4×</button><i></i>
+    <button id="ptt" data-i="mic">按住对讲<kbd>空格</kbd></button>
+  </div>
+ </div>
+ <div class="context">
+  <div class="bar"><div class="row meta"><span data-i="pin">北大湖雪场</span><i></i><span id="trail">D14 青云大道</span><i></i><span id="run">第 06 趟</span></div>
+  <button id="settings" data-i="sliders">视野调节</button></div>
+  <div id="tune" hidden>
+   <div class="seg" id="pos"><button>左上</button><button>左下</button><button>右上</button><button>右下</button></div>
+   <label>亮度<input type="range" id="light" min="15" max="100" value="100"><output id="power"></output></label>
+   <label>大小<input type="range" id="size" min="24" max="44" value="39"><output id="width"></output></label>
+   <button id="tuneReset" data-i="reset" title="还原视野"></button>
+  </div>
+  <div id="checkpoints"></div><div id="actions"></div><p id="note"></p>
+ </div>
+</section>
+<aside><div class="bar"><h2>界面目录</h2><span id="count"></span></div><nav id="menu"></nav></aside>
+</main>
+<footer class="wrap bar"><span><em></em>离线模拟　·　仅供停稳时预览，不能用于导航或求救</span><span>MYVU　/　GA 10</span></footer>
+<dialog id="manual"><form method="dialog"><div class="bar"><h2>体验说明</h2><button data-i="close" title="关闭"></button></div>
+<p>这是 MYVU 拆机单眼方案的界面模拟。绿光来自一张 640 × 480 画布，其余位置透光。雪景为合成底图，亮度、视场与眼盒未经实物标定。双眼对照分开显示两眼收到的画面。</p>
+<h3>从第 06 趟开始</h3><p>拖动高程曲线回放 D14 青云大道，切换仪表盘、雪道图和队友位置。「双图联动」左侧固定显示顺坡前视，右侧可切换全程地图。手机竖屏时上下排列。缆车是独立的上行回放。单趟和今日统计展示整趟结束后的记录。</p>
+<p>通过目录里的「队伍离线」或「定位失效」注入故障，恢复按钮可解除故障。对讲、录像、定位、求助都只在页面内模拟，不接入设备，不发送消息。刷新后重置。</p>
+<div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> 翻页</span><span><kbd>空格</kbd> 按住对讲</span><span><kbd>↑</kbd> <kbd>↓</kbd> 上下换位</span><span><kbd>E</kbd> 左右换眼</span><span><kbd>F</kbd> 全屏</span><span><kbd>R</kbd> 开关录像</span><span><kbd>M</kbd> 切换地图</span><span><kbd>P</kbd> 暂停回放</span></div>
+<h3>北大湖 D14 青云大道</h3>
+<p>路线按公开中心线的 57 个点回放。里程为平面距离，海拔从约 30 米间距的地表模型插值。岔路标注按共享坐标提取，线宽仅为示意。速度、时间、队友、缆车和雪景均为模拟。不能推断雪道开放或通行情况。</p>
+<p>雪道与索道 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a>，ODbL，经 OpenSkiMap 和 <a href="https://www.ridgetide.cn/maps/beidahu/" target="_blank" rel="noopener">山脊浪尖</a> 整理。高程改编自 Copernicus DEM GLO-30，© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p><p>手机可左右滑动切页。三维地图在画面上拖动可旋转，顺坡前视会跟随雪道转向。点击全屏画面可退出。</p>
+<button id="reset" type="button" data-i="reset">重置演示</button></form></dialog>
+<script>__JS__</script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MYVU · 自由滑实时地图 | 北大湖雪场</title><style>__CSS__</style></head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 46 32" width="43" fill="currentColor"><path fill-rule="evenodd" d="M0 29 17 2l5 8-3.4 5.5-1.7-2.7L7 29zm12 0L29 2l17 27H25l4-6h6l-6-10-10 16z"/></svg><strong>MYVU</strong><i></i><b>SNOW HUD</b></div>
+ <div class="seg" id="mode"><button data-i="eye">佩戴视野</button><button data-i="frame">单绿原图</button><button data-i="dual">双眼对照</button><button data-i="map">双图联动</button></div>
+ <div class="row end"><span class="spec">640 × 480</span><button id="help" data-i="help">使用说明</button></div>
+</div></header>
+<main class="wrap">
+<section class="viewer">
+ <div class="bar local">
+  <div class="row"><button id="prev" data-i="left" title="上一页"></button><h1 id="title"></h1><button id="next" data-i="right" title="下一页"></button></div>
+  <div class="row weather"><div class="seg" id="env"><button data-i="sun">晴天</button><button data-i="snow">亮雪</button><button data-i="moon">暮色</button></div>
+   <i></i><button id="off" data-i="power" title="熄屏"></button><button id="full" data-i="expand" title="沉浸全屏"></button>
+  </div>
+ </div>
+ <div id="teamModes" hidden><span>队友位置</span><div class="seg"><button data-teamview="off">隐藏</button><button data-teamview="ride">滑行视图</button><button data-teamview="pan">雪场全景</button><button data-teamview="list">距离列表</button></div><small>T 切换视图</small></div>
+ <div id="teamSummary" hidden></div>
+ <div class="legend bar"><div id="gradeOptions" role="group" aria-label="难度标记" hidden>
+   <span>难度标记</span><div class="seg"><button data-grade="edge" title="素线、柔光边、亮边">光边</button><button data-grade="wave" title="平滑、圆波、尖波">波纹</button><button data-grade="summit" title="在实线旁嵌入一、二、三座小山峰">峰标</button><button data-grade="stamp" title="把初、中、高嵌进雪道">嵌字</button><button data-grade="rails" title="初级单线，中级双线，高级三线">并线</button><button data-grade="core" title="等宽，初级亮绿，中级灰绿芯，高级黑芯">填芯</button><button data-grade="weight" title="初级细，中级常规，高级粗">粗细</button><button data-grade="tone" title="等宽，初级较暗，中级适中，高级最亮">明暗</button><button data-grade="shape" title="圆形、方形、菱形">几何</button><button data-grade="han" title="初、中、高">单字</button><button data-grade="bars" title="一格、两格、三格">阶梯</button><button data-grade="fill" title="空心、半满、实心">圆环</button><button data-grade="ticks" title="雪道线上一、二、三道横杠">横杠</button><button data-grade="focus" title="给需要留意的难度加框">关注</button><button data-grade="near" title="靠近分岔时自动显示文字难度">近显</button><button data-grade="sign" title="把道名和中文难度合成一块路牌">路牌</button><button data-grade="ramp" title="坡形仅表示等级，不代表实测坡度">坡形</button><button data-grade="dots" title="一点、两点、三点">点阵</button></div>
+   <div id="focusOptions" class="seg" role="group" aria-label="加框的难度" hidden><button data-focus="3">高级</button><button data-focus="2">中高级</button></div>
+  </div><div id="gradeKey"><b>●</b> 初级　<b>■</b> 中级　<b>◆</b> 高级</div><span>粗箭头表示本趟回放路线</span></div>
+ <div id="groundPanel" hidden><span>地形底图</span><div class="seg" id="grounds" role="group" aria-label="地形底图"></div><div id="nameOptions" class="seg" role="group" aria-label="雪道名称"><button data-names="halo" title="小号道名沿雪道排列，仅描文字轮廓">描边字</button><button data-names="outline">描边嵌名</button><button data-names="solid">反显嵌名</button><button data-names="beside">道旁</button></div></div>
+ <div id="shadePanel" hidden>
+ <span>山影样式</span><div id="shadows" class="seg" role="group" aria-label="山影样式"></div>
+ <button id="lightDir" title="切换模拟光源方向"></button>
+ <label>对比度<input id="contrast" type="range" min="60" max="200" step="5" value="145"><output id="contrastText"></output></label>
+ </div>
+ <section id="coursePanel" hidden>
+  <div class="courseBar">
+    <label for="course">切换路线</label>
+    <div class="courseSelect"><button id="prevCourse" data-i="left" title="上一条路线"></button><select id="course" aria-label="切换路线"></select><button id="nextCourse" data-i="right" title="下一条路线"></button></div>
+    <span id="courseGroup"></span><span id="tripStats"></span><button id="replayCourse" data-i="reset">从头回放</button>
+  </div>
+  <div id="legs" aria-label="分段预览"></div>
+ </section>
+ <div class="player">
+  <div id="stage">
+   <div id="eyes">
+    <div id="L" class="eye" hidden><div class="photo"></div><div class="rim"></div><small></small></div>
+    <div id="R" class="eye"><div class="photo"></div><div class="rim"></div><canvas width="640" height="480" id="hud"></canvas><small></small></div>
+   </div>
+   <div id="duet" hidden><canvas id="localView" width="640" height="480"></canvas><canvas id="hillView" width="640" height="480"></canvas></div>
+   <button id="groundNext" hidden></button>
+   <button id="teamSwap" hidden></button>
+   <button id="exit" data-i="shrink" title="退出全屏"></button>
+   <button id="wake" data-i="power" hidden>点亮显示</button>
+  </div>
+  <div class="transport">
+    <button id="play" title="暂停滑行"></button><button id="again" title="从头播放" data-i="reset"></button>
+    <time id="clock"></time>
+    <div class="timeline"><svg viewBox="0 0 600 40" preserveAspectRatio="none" id="trace"></svg><input type="range" id="seek" aria-label="滑行进度" min="0" max="268" step=".1"></div>
+    <time id="tripTime">04:28</time><button id="rate" title="切换回放速度">4×</button><i></i>
+    <button id="ptt" data-i="mic">按住对讲<kbd>空格</kbd></button>
+  </div>
+ </div>
+ <div id="branchRow" hidden><span>前方 <b id="branchRange"></b> · 切换出口</span><div id="exitChoices" role="group" aria-label="切换出口"></div></div>
+ <div class="context">
+  <div class="bar"><div class="row meta"><span data-i="pin">北大湖雪场</span><i></i><span id="trail">D14 青云大道</span><i></i><span id="run">第 06 趟</span></div>
+  <button id="settings" data-i="sliders">视野调节</button></div>
+  <div id="tune" hidden>
+   <div class="seg" id="pos"><button>左上</button><button>左下</button><button>右上</button><button>右下</button></div>
+   <label>亮度<input type="range" id="light" min="15" max="100" value="100"><output id="power"></output></label>
+   <label>大小<input type="range" id="size" min="24" max="44" value="39"><output id="width"></output></label>
+   <button id="tuneReset" data-i="reset" title="还原视野"></button>
+  </div>
+  <section id="freeControls" hidden>
+  <div id="freeTools"><button id="freeLabel"></button><button id="freeGrid"></button><button id="freeCamera"></button><button id="freeScale"></button></div>
+  <div class="stoprow"><span>预览下坡岔口</span><div id="freeStops"></div><button id="tryFour">四出口模拟</button></div>
+  <details id="liftDetails" hidden><summary>分岔与索道下站 <span id="liftRange"></span></summary>
+  <p>每条分支旁标一座候选索道，优先显示无需换道就能接近的下站。下表列出接续雪道和轨迹距下站的最近估算距离。可能需要换道或步行，未核实实际通行和开放情况。</p>
+  <div id="liftPaths"></div></details>
+ </section>
+ <section id="forkPanel" hidden>
+ <div class="bar forkrow"><strong id="forkTitle"></strong><div class="seg" id="forkTabs"><button>看分岔</button><button>看周边</button><button>同时看</button></div></div>
+ <div id="roadList"></div>
+ <div class="stoprow"><span>跳到岔口前</span><div id="forkStops"></div></div>
+ </section>
+ <div id="checkpoints"></div><div id="actions"></div><p id="note"></p>
+ </div>
+</section>
+<aside><div class="bar"><h2>界面目录</h2><span id="count"></span></div><nav id="menu"></nav></aside>
+</main>
+<footer class="wrap bar"><span><em></em>公开轨迹推演 · 路口及难度以现场为准，仅供停稳预览，不可导航</span><span>MYVU　/　GA 12</span></footer>
+<dialog id="forkExample" aria-labelledby="exampleTitle"><form method="dialog">
+<div class="bar"><h2 id="exampleTitle">四出口模拟</h2><button data-i="close" title="关闭模拟"></button></div>
+<canvas id="forkCanvas" width="640" height="480" aria-label="四条模拟雪道与对应索道"></canvas>
+<label>距岔口 <input type="range" id="exampleRange" min="0" max="120" value="65"><output id="exampleMetres"></output></label>
+<p>拖动距离查看岔口。这里的四条雪道和索道关系仅为排版示例，不属于北大湖回放。</p>
+</form></dialog>
+<dialog id="manual"><form method="dialog"><div class="bar"><h2>体验说明</h2><button data-i="close" title="关闭"></button></div>
+<p>这是 MYVU 拆机单眼方案的界面模拟。绿光来自一张 640 × 480 画布，其余位置透光。雪景为合成底图，亮度、视场与眼盒未经实物标定。双眼对照分开显示两眼收到的画面。</p>
+<h3>切换回放路线</h3><p>地图上方有 22 条预设，按大顶子山、南楼山和山腰出发分组。切换时直接预览代表路段，点击分段道名跳至该段起点。点「从头回放」观看整趟。途中可切换出口，已有轨迹保留，后续会尽量沿所选雪道顺坡接续。标有「缺轨迹」的出口没有完整下行数据。</p>
+<h3>自由滑实时地图</h3><p>当前雪道的所有可见路段用柔光标识，圆环内箭头表示滑行方向，道名固定在底栏正中。周边雪道默认用「描边字」沿雪道中心排字，字高 13–15 像素，无外框。可选「描边嵌名」或「反显嵌名」对比带框的道名。「道旁」保留侧边标注。遇到急弯或遮挡，先缩短为编号，仍然放不下时移到道旁或隐藏。默认打开自由滑，不推荐特定出口。默认使用填芯。初级亮绿，中级灰绿芯，高级黑芯，三档等宽。填芯模式下相接的雪道轮廓自然汇合，实际通行以现场标识为准。并线用一、二、三条并行实线表示初、中、高级。粗细和明暗分别按线宽、亮度递增。光边使用素线、柔光边和亮边。波纹依次使用平滑、圆波和尖波边缘。峰标在道名附近的线上加一至三个山峰，嵌字把初、中、高直接放在线上。空间不足时移到道名旁。线宽与雪道实际宽度无关。未分级雪道使用淡细线，名称旁标问号。圆环代表模拟位置，环内箭头表示滑行方向。顶部罗盘以正北为 0°，顺时针计角。右下角海拔按当前位置的高程格网估算。在地图上方切换难度标记。按初、中、高的顺序，几何用圆形、方形、菱形，单字直接写初、中、高，阶梯用一至三格，圆环用空心、半满、实心。横杠在名称旁的雪道线上画一到三道短杠。关注模式保留几何符号，给选定等级的可见道名加框，可选高级或中高级。未加框不代表适合通行。近显在岔口前约 130 米至经过后约 25 米，为相接雪道展开中文等级。路牌将道名和难度并列，空间不足时退回几何标记。坡形的三种高度只表示等级，不是实测坡度。点阵按一到三点表示难度。标记仅供比较，切换时保留回放进度。除近显和路牌外，可点「标注」加上难度文字，或切换斜视和俯视。滑行位置按所选路线模拟，不使用设备定位。</p><h3>下坡岔口与索道</h3><p>距岔口 120 米以内，各出口的雪道旁会出现一个顺着下坡方向的箭头和一个候选索道名。点击箭头、索道名或「切换出口」下的道名，回放会在岔口转入对应雪道。通过后提示消失或切换至下一处。纯汇入口不提示。画面过于拥挤时，暂时隐藏放不下的标注。</p>
+<p>展开「分岔与索道下站」查看接续雪道。轨迹接近下站 75 米以内才列为候选，仍可能需要换道或步行。结果未经现场核实，不能用于导航。「四出口模拟」为独立的虚构示例。</p>
+<h3>地形底图</h3><p>按 G 比较地形，切换时保留雪道和视角。等高线每 10 米一条，每 50 米加亮。山影默认侧光，铺满画面。可选择原版、侧光、浮雕和分阶。后面三种可以调节底图对比度和光源方向。切换原版可对照原始效果，返回后保留调整。分阶表示光照明暗，与海拔分层不同。横剖显示垂直于地图朝向的地表切片。点云来自地形格网插值。坡向短纹的细端朝向局部下坡，不指示滑行路线。分层每 20 米一层，亮度表示相对高度。沿道只在雪道周围显示等高线。脊谷用实线标出局部凸起，虚线标出凹陷。纯雪道隐藏底纹。地形由约 30 米格网估算，不能用于判断局部障碍。</p><h3>查看队友</h3><p>点「滑行视图」原地叠加队友。视野内用点和名字标记，边缘小箭头表示画面外队友相对当前地图的方位。按 T 或点「雪场全景」看全队，再按 T 返回。全景参考所附导览图的山体布局，使用地标近似对齐，距离和角度有变形。队友是三个模拟点，箭头不表示可达路线。</p><h3>独立的分岔示意页</h3>
+<p>从 D15 岔口前 80 米开始。左右按接近出口时的相对顺序排列。粗箭头表示当前回放选择的出口。细箭头表示其他分出线，图形角度经过简化。按 J 查看分岔提示，按 N 查看周边。</p>
+<p>圆形为初级，方形为中级，实心菱形为高级，文字和图形同时标注。单独的数字编号表示数据里没有其他名称。只有顺坡分出的道路才会作为出口。路口示意没有实地核实。不同版本名称、分级可能有差异，实际以当日现场标牌、开放情况为准。</p>
+<h3>回放操作</h3><p>拖动高程曲线回放所选路线，切换仪表盘、雪道图和队友位置。岔路页的双图对照显示分岔图和周边列表。实时地图的双图联动显示自由滑和全程地图。手机竖屏时上下排列。缆车是独立的上行回放。单趟和今日统计展示整趟结束后的记录。</p>
+<p>通过目录里的「队伍离线」或「定位失效」注入故障，恢复按钮可解除故障。对讲、录像、定位、求助都只在页面内模拟，不接入设备，不发送消息。刷新后重置。</p>
+<div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> 翻页</span><span><kbd>空格</kbd> 按住对讲</span><span><kbd>↑</kbd> <kbd>↓</kbd> 上下换位</span><span><kbd>E</kbd> 左右换眼</span><span><kbd>F</kbd> 全屏</span><span><kbd>R</kbd> 开关录像</span><span><kbd>M</kbd> 切换地图</span><span><kbd>P</kbd> 暂停回放</span></div>
+<h3>默认路线 · 北大湖 D14 青云大道</h3>
+<p>路线按公开中心线的 57 个点回放。里程为平面距离，海拔从约 30 米间距的地表模型插值。岔路标注按共享坐标提取，线宽仅为示意。速度、时间、队友、缆车和雪景均为模拟。不能推断雪道开放或通行情况。</p>
+<p>雪道与索道 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a>，ODbL，经 OpenSkiMap 和 <a href="https://www.ridgetide.cn/maps/beidahu/" target="_blank" rel="noopener">山脊浪尖</a> 整理。高程改编自 Copernicus DEM GLO-30，© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p><p>手机可左右滑动切页。三维地图在画面上拖动可旋转，顺坡前视会跟随雪道转向。点击全屏画面可退出。</p>
+<button id="reset" type="button" data-i="reset">重置演示</button></form></dialog>
+<script>__JS__</script></body></html>
