@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GA08 · 雪镜视野预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf3f4;background:#090f14;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,select{cursor:pointer;font:inherit;border:none;border-radius:8px;color:#c0cbd4;background:#1a242d;padding:8px 13px;white-space:nowrap}button:hover,select:hover{background:#293641;color:white}button.active,.active:hover{color:#92fabc;background:#183b33}button:focus-visible{outline:2px solid #9fe9b9}header,footer,article,.flex,nav{display:flex;align-items:center;gap:10px}header{height:69px;padding:0 2.7vw;border-bottom:1px solid #243039;justify-content:space-between}header b{font-size:18px;letter-spacing:1px}header em{font-size:12px;color:#92fabc;letter-spacing:1.4px;font-style:normal}small,footer,.muted{font-size:12px;color:#90a2b1}main{display:grid;grid-template-columns:199px minmax(0,1fr);gap:25px;max-width:1860px;padding:22px 2.7vw 12px;margin:auto}aside{max-height:calc(100dvh - 115px);overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#31404a transparent}aside button{display:block;text-align:left;width:100%;background:none;margin:2px 0;padding:6px 10px}aside span{font:12px monospace;opacity:.68;margin-right:15px}h4{margin:15px 0 4px 10px;color:#708697;text-transform:uppercase;font-size:12px;font-weight:500;letter-spacing:2px}h4:first-child{margin-top:0}section{min-width:0}article{justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}h1{font-size:21px;margin:0;letter-spacing:.6px}#count{font:14px monospace;letter-spacing:1px;color:#86eab0}#preview{margin:auto;max-width:min(100%,calc(111vh));border-radius:14px;overflow:hidden}#scene{position:relative;background:black;isolation:isolate;aspect-ratio:16/9;overflow:hidden;--x:73%;--y:29%;--size:33%;--power:1;--light:.48}
+.photo,.shade,.rim{position:absolute;inset:0}.photo{background-image:url('__DAY__');background-size:cover;background-position:center;filter:brightness(var(--light)) saturate(.86) blur(.85px);transform:scale(1.01)}#scene.night .photo{background-image:url('__NIGHT__');filter:brightness(.79) blur(.75px)}#scene.snow .photo{background-size:164% auto;background-position:29% 96%;filter:brightness(.81) saturate(.58)}
+.shade{background:radial-gradient(ellipse 83% 86% at 50% 48%,transparent 29%,#0d21312b 68%,#02060cbf 99%)}
+.rim{inset:-3% -3%;border-radius:39% 39% 26% 26% / 36% 36% 32% 32%;box-shadow:0 0 0 8vw #05080c, inset 0 0 2vw .4vw #0009;filter:blur(.65vw)}
+.rim:after{content:"";position:absolute;bottom:-14%;width:18%;height:23%;border-radius:55%;left:41%;background:radial-gradient(ellipse at 50% 72%,#05080c 50%,#03080a00 72%)}
+#hud{display:block;width:var(--size);position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:var(--power);filter:drop-shadow(0 0 1.1px #43ff5e80) drop-shadow(0 0 4px #4bfd6c63)}
+#scene.raw #hud{width:auto;height:100%;top:50%;left:50%;mix-blend-mode:normal;filter:none;opacity:1}
+#scene.raw :is(.photo,.shade,.rim){display:none}
+#scene:fullscreen{height:100vh;width:100vw}#scene:fullscreen #hud{max-height:95vh;max-width:100%;object-fit:contain}
+#note{font-size:14px;color:#bccbd5;margin:12px 0}nav{flex-wrap:wrap;background:#111b23;border:1px solid #24313a;border-radius:12px;padding:12px}nav label{display:flex;align-items:center;gap:7px;color:#bdcdd5;padding:3px 9px;font-size:13px}input{width:92px;accent-color:#93efb2}#tools{margin-left:auto}#talk{touch-action:none;user-select:none;-webkit-user-select:none}#rot[hidden]{display:none}footer{margin-top:12px;justify-content:space-between;flex-wrap:wrap}#select{display:none}#raw{border:1px solid #394957}#prev,#next{font-size:19px;line-height:21px}#scenes{flex-wrap:wrap;gap:5px}.plain{padding:7px 11px;background:transparent}
+@media (max-width:960px){main{display:block;padding:14px}aside,h1{display:none}#select{display:block;max-width:62vw}#preview{max-width:100%}header{height:56px}header small{display:none}header b{font-size:15px}header em{font-size:10px}article{gap:9px}button,select{font-size:13px;padding:7px 10px}#scenes button{padding:7px 9px}nav{gap:6px;padding:9px}nav label{padding:0}#tools{margin:0}#note{font-size:13px}.flex{gap:6px}#count{font-size:12px}footer{font-size:11px}}@media(max-width:480px){#count{display:none}input{width:77px}#preview{border-radius:7px}} 
+#opt,#place{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#opt{justify-content:space-between;margin:0 0 12px}#opt button{font-size:13px}#opt button.active{box-shadow:inset 0 0 0 1px #468667}
+.eye{width:100%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;container-type:inline-size}
+.eye>span{display:none}#scene{display:flex;align-items:center;justify-content:center;gap:6px}
+#scene.dual{aspect-ratio:32/9;background:#121c24}#scene.dual .eye{width:calc(50% - 3px)}
+#scene.dual .eye>span{display:block;position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font-size:clamp(11px,2.6cqw,18px);color:white;border-radius:5px;background:#08131dcc;padding:3px 10px;white-space:nowrap}
+#scene:fullscreen .eye{max-height:100vh;max-width:177.77778vh}#scene.raw .eye{width:100%}
+#scene.raw #hud{max-width:100%;object-fit:contain}#preview{max-width:min(100%,107vh)}#preview:has(.dual){max-width:100%}
+#scene .rim{filter:blur(.65cqw);box-shadow:0 0 0 8cqw #05080c,inset 0 0 2cqw .4cqw #0009}
+#hud{filter:drop-shadow(0 0 .075cqw #43ff5e80) drop-shadow(0 0 .26cqw #4bfd6c63)}
+@media(max-width:760px) and (orientation:portrait){#scene.dual{flex-direction:column;aspect-ratio:16/18.3}#scene.dual .eye{width:100%}#opt button{font-size:12px;padding:7px 6px}#place{justify-content:space-between;width:100%}#opt{gap:8px}#preview{max-width:100%}}
+</style>
+<header><div class=flex><svg viewBox="0 0 46 30" width=40><path d="M1 27 15 5l6 10 8-13 16 25H23l6-10 6 10M15 17l-6 10h5l4-6" stroke="#8ef6b3" fill="none" stroke-width="2.6"/></svg><b>SNOW HUD</b> <em>GA / 08</em></div><small>单眼光波导　·　单绿色　·　640 × 480</small><button id=full>全屏看雪景</button></header>
+<main><aside id=menu></aside><section>
+<article><div class=flex><span id=count></span><h1 id=title></h1><select id=select aria-label="选择页面"></select><button id=prev aria-label="上一页">‹</button><button id=next aria-label="下一页">›</button></div>
+<div class=flex id=scenes><button class=active>晴天</button><button>亮雪</button><button>暮色</button><button id=raw>显示原图</button></div></article>
+<div id=opt><div id=place><button data-pos="LT">左眼 · 上方</button><button data-pos="LB">左眼 · 下方</button><button data-pos="RT" class=active>右眼 · 上方</button><button data-pos="RB">右眼 · 下方</button></div><div class=flex><button id=pair aria-pressed=false>左右眼对照</button><button id=flip>上下互换</button></div></div>
+<div id=preview><div id=scene>
+<div id=L class=eye hidden><div class=photo></div><div class=shade></div><div class=rim></div><span>左眼</span></div>
+<div id=R class=eye><div class=photo></div><div class=shade></div><div class=rim></div><span>右眼</span><canvas width=640 height=480 id=hud></canvas></div></div></div>
+<p id=note></p>
+<nav><label>发光强度<input type=range min=25 max=100 value=100 id=light></label><label>显示宽度<input type=range min=23 max=36 value=33 id=scale></label>
+<div class=flex id=rot hidden><button id=left>左转</button><button id=right>右转</button></div>
+<div class=flex id=tools><button id=talk>按住对讲</button><button id=replay>重播</button><button id=off>熄屏</button></div></nav>
+<footer><span>单眼视野模拟 · 位置与大小仅作排版比较。地图及详情供停稳时查看。</span><span>← → 翻页　↑ ↓ 换位　E 换眼　F 全屏</span></footer>
+</section></main>
+<script>
+__JS__
+</script></html>
