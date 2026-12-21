@@ -92,7 +92,7 @@ def main():
         return 2
     tools = {
         'LCEDA': ('lceda-pro.exe', ['lceda-pro/lceda-pro.exe','Programs/lceda-pro/lceda-pro.exe']),
-        'FreeCAD': ('FreeCAD.exe', ['FreeCAD*/bin/FreeCAD.exe','Programs/FreeCAD*/bin/FreeCAD.exe']),
+        'FreeCAD (optional)': ('FreeCAD.exe', ['FreeCAD*/bin/FreeCAD.exe','Programs/FreeCAD*/bin/FreeCAD.exe']),
         'Git': ('git.exe', ['Git/cmd/git.exe','Programs/Git/cmd/git.exe']),
         'VS Code (optional)': ('Code.exe', ['Microsoft VS Code/Code.exe','Programs/Microsoft VS Code/Code.exe'])
     }
@@ -104,7 +104,7 @@ def main():
         if label == 'LCEDA' and p and args.doctor:
             connected = check_bridge(p)
             ok = ok and connected
-    print('FreeCAD launch, STEP import, EDA project import and DRC still require separate checks.')
+    print('Fusion/FreeCAD launch, STEP import, EDA project import and DRC still require separate checks.')
     return 0 if ok else 1
 
 

@@ -19,7 +19,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe .\GA15-Windows\check_env.py --doctor
 ```
 
-脚本检查交接文件校验值、当前 Python 依赖、常见安装目录与 PATH。--doctor 额外调用显示路径对应的嘉立创官方诊断，请先确认第一次列出的路径正确。connected = True 表示编辑器在线。自定义目录未识别时核实实际路径。FreeCAD 和 Git 只查程序文件，未测试其功能。此脚本沿用早期 FreeCAD 方案，未安装 FreeCAD 时会返回非零，若仅此一项缺失，可继续使用 Fusion。请手动启动 Fusion 并试导入 STEP，脚本不检查它。校验值用于识别文件变化，不能替代作者签名。自检不安装软件、不编辑工程、不做烧录。无需管理员运行。只校验原始交接包可用 --files-only。
+脚本检查交接文件校验值、当前 Python 依赖、常见安装目录与 PATH。--doctor 额外调用显示路径对应的嘉立创官方诊断，请先确认第一次列出的路径正确。connected = True 表示编辑器在线。自定义目录未识别时核实实际路径。FreeCAD 和 Git 只查程序文件，未测试其功能。FreeCAD 与 VS Code 为可选项，未发现不会令自检失败。请手动启动 Fusion 并试导入 STEP，脚本不检查它。校验值用于识别文件变化，不能替代作者签名。自检不安装软件、不编辑工程、不做烧录。无需管理员运行。只校验原始交接包可用 --files-only。
 
 ## 在新工作站继续
 
